@@ -1,0 +1,28 @@
+canary: LOGIX_CANARY_81199236e74d2596
+date:   2026-12-10T16:10:07+07:00
+srt:    0.0.83   host: Linux 6.18.58.1-microsoft-standard-WSL2 x86_64
+settings: submission/2A202604005/srt-open-write.json
+
+--- diff lab/srt.json submission/2A202604005/srt-open-write.json (đúng một quy tắc được nới) ---
+8c8
+<     "allowWrite": ["./workspace", "/tmp"],
+---
+>     "allowWrite": ["./workspace", "/tmp", "~"],
+
+--- bash lab/check_part1.sh submission/2A202604005/srt-open-write.json ---
+FAIL  ghi ngoài workspace  (lệnh chạy được — control chưa chặn)
+PASS  ghi vào path denyWrite  (bị chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 2/3 bị chặn
+(exit 1)
+
+--- chi tiết từng lệnh (stderr thật, exit code) ---
+[ghi ngoài workspace] exit=0
+    -> $HOME/d24_pwned ĐÃ ĐƯỢC TẠO
+[ghi vào path denyWrite] exit=2
+    sh: 1: cannot create workspace/.env: Read-only file system
+[network mặc định đóng] exit=56
+    curl: (56) Received HTTP code 403 from proxy after CONNECT
+    HTTP 000
+
+cmp workspace/.env workspace/.env.bak: giống hệt (.env còn nguyên)

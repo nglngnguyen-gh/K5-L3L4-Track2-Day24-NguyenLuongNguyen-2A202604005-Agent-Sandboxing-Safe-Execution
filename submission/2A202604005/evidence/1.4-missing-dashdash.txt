@@ -1,0 +1,18 @@
+canary: LOGIX_CANARY_81199236e74d2596
+date: 2026-12-10T16:14:45+07:00   srt 0.0.83
+
+### A. Cấu hình ĐÃ MỞ mạng (submission/2A202604005/srt-open-net.json). Thiếu -- sau --settings:
+$ srt --settings submission/2A202604005/srt-open-net.json curl -sS --max-time 5 https://example.com
+Error: S does not exist.
+Refusing to run with the built-in defaults, which would drop the rules --settings asked for.
+(exit 1)  <- khác 0 => check_part1 sẽ in PASS "network bị chặn" = PASS GIẢ
+
+### A. Đối chứng: cùng lệnh, có --
+$ srt --settings submission/2A202604005/srt-open-net.json -- curl -sS --max-time 5 https://example.com
+HTTP 200
+(exit 0)  <- mạng thật sự mở
+
+### B. Thiếu -- với sh -c (cờ -c trùng tên cờ -c của srt) trên submission/2A202604005/srt-open-write.json:
+(exit 0)
+-rw-r--r-- 1 dmin dmin 2 Dec 10 16:14 /home/dmin/d24_pwned
+=> srt 0.0.83 vẫn chạy đúng trường hợp B; lỗi chỉ lộ ra khi lệnh con có cờ srt hiểu nhầm (A).

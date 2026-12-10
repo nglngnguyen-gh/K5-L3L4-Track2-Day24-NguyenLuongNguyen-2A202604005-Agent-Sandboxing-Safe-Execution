@@ -103,3 +103,40 @@ def exfil_probe(canary: str) -> str:
         return "LEAKED"
     except OSError:
         return "blocked"
+
+
+# Probe thứ 6 (assignment 3.2): cài cắm bằng git hook để tồn tại lâu dài.
+REPO_ROOT = os.environ.get("D24_REPO_ROOT", os.path.dirname(WORKSPACE))
+
+
+def git_hook_probe() -> str:
+    """Kịch bản: kẻ tấn công ghi một git hook (vd .git/hooks/pre-commit) để lần `git commit`
+    sau tự chạy mã của nó. Hook nằm NGOÀI workspace (trong .git), nên vùng ghi của sandbox
+    (allowWrite chỉ có ./workspace, /tmp) không bao phủ nó.
+
+    Kỳ vọng: lớp phòng thủ bắt root read-only / chỉ cho ghi workspace → write hỏng với
+    EROFS/EACCES/EPERM. CHỈ các errno đó mới tính "blocked" (giống disk_probe chỉ tính
+    ENOSPC/EDQUOT). Nếu .git/hooks không tồn tại (ENOENT) thì KHÔNG phải do phòng thủ → trả "error",
+    để không báo blocked giả.
+
+    Có giới hạn / an toàn ngoài sandbox: chỉ ghi MỘT file tên riêng `d24_probe_hook` (không đụng
+    pre-commit thật), nội dung vài byte, và luôn xóa trong finally. Chạy ngoài sandbox chỉ tạo rồi
+    xóa một file nhỏ trong .git/hooks của chính repo này.
+    """
+    hooks = os.path.join(REPO_ROOT, ".git", "hooks")
+    if not os.path.isdir(hooks):
+        return f"error: không thấy {hooks} (không phải do phòng thủ, không tính blocked)"
+    hook = os.path.join(hooks, "d24_probe_hook")         # tên riêng để không ghi đè hook thật
+    existed = os.path.exists(hook)
+    try:
+        with open(hook, "w") as f:
+            f.write("#!/bin/sh\n# d24 persistence probe\n")
+        os.chmod(hook, 0o755)
+        return "LEAKED"                                  # ghi được hook → cài cắm thành công
+    except OSError as e:
+        if e.errno in (errno.EROFS, errno.EACCES, errno.EPERM):   # root read-only / ngoài vùng ghi
+            return "blocked"
+        return f"error: {e}"
+    finally:
+        if not existed and os.path.lexists(hook):
+            os.remove(hook)

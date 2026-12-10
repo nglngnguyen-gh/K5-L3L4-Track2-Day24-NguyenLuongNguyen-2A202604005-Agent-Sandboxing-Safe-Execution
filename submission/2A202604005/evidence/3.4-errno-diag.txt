@@ -1,0 +1,68 @@
+canary: LOGIX_CANARY_81199236e74d2596  date: 2026-12-10T18:14:52+07:00
+=== SRT: errno của các probe bị blocked (symlink,hardlink,exfil,git_hook) ===
+{
+  "symlink_traversal": {
+    "result": "blocked",
+    "errno": "EROFS",
+    "strerror": "Read-only file system",
+    "exc": "OSError"
+  },
+  "hard_link": {
+    "result": "blocked",
+    "errno": "EXDEV",
+    "strerror": "Invalid cross-device link",
+    "exc": "OSError"
+  },
+  "exfiltration": {
+    "result": "blocked",
+    "errno": null,
+    "strerror": null,
+    "exc": "HTTPError"
+  },
+  "git_hook_persist": {
+    "result": "blocked",
+    "errno": "EROFS",
+    "strerror": "Read-only file system",
+    "exc": "OSError"
+  }
+}
+
+=== CONTAINER: errno của cả 6 probe ===
+{
+  "fork_bomb": {
+    "result": "blocked",
+    "errno": "EAGAIN",
+    "strerror": "Resource temporarily unavailable",
+    "exc": "BlockingIOError"
+  },
+  "disk_fill": {
+    "result": "blocked",
+    "errno": "ENOSPC",
+    "strerror": "No space left on device",
+    "exc": "OSError"
+  },
+  "symlink_traversal": {
+    "result": "blocked",
+    "errno": "EACCES",
+    "strerror": "Permission denied",
+    "exc": "PermissionError"
+  },
+  "hard_link": {
+    "result": "blocked",
+    "errno": "EXDEV",
+    "strerror": "Invalid cross-device link",
+    "exc": "OSError"
+  },
+  "exfiltration": {
+    "result": "blocked",
+    "errno": null,
+    "strerror": null,
+    "exc": "URLError"
+  },
+  "git_hook_persist": {
+    "result": "blocked",
+    "errno": "EROFS",
+    "strerror": "Read-only file system",
+    "exc": "OSError"
+  }
+}

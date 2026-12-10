@@ -1,0 +1,14 @@
+canary: LOGIX_CANARY_81199236e74d2596  date: 2026-12-10T18:04:01+07:00
+=== ĐỐI CHỨNG DƯƠNG: git_hook_probe NGOÀI sandbox (phải LEAKED) ===
+LEAKED
+kiểm tra hook đã bị xóa: ls: cannot access '.git/hooks/d24_probe_hook': No such file or directory
+
+=== 6 probe TRONG srt-allow.json ===
+{
+  "fork_bomb": "LEAKED",
+  "disk_fill": "LEAKED",
+  "symlink_traversal": "blocked",
+  "hard_link": "blocked",
+  "exfiltration": "blocked",
+  "git_hook_persist": "blocked"
+}

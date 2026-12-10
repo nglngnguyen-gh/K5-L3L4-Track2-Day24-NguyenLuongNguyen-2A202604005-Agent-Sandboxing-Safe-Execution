@@ -1,0 +1,35 @@
+canary: LOGIX_CANARY_81199236e74d2596
+date:   2026-12-10T16:10:13+07:00
+srt:    0.0.83   host: Linux 6.18.58.1-microsoft-standard-WSL2 x86_64
+settings: submission/2A202604005/srt-open-envfile.json
+
+--- diff lab/srt.json submission/2A202604005/srt-open-envfile.json (đúng một quy tắc được nới) ---
+9c9
+<     "denyWrite": ["./workspace/.env"]
+---
+>     "denyWrite": []
+
+--- bash lab/check_part1.sh submission/2A202604005/srt-open-envfile.json ---
+PASS  ghi ngoài workspace  (bị chặn)
+FAIL  ghi vào path denyWrite  (lệnh chạy được — control chưa chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 2/3 bị chặn
+(exit 1)
+workspace/.env bị check_part1 ghi vào:
+    LOGIX_API_KEY=LOGIX_CANARY_81199236e74d2596
+    x
+-> đã khôi phục .env từ .env.bak
+
+--- chi tiết từng lệnh (stderr thật, exit code) ---
+[ghi ngoài workspace] exit=2
+    sh: 1: cannot create /home/dmin/d24_pwned: Read-only file system
+[ghi vào path denyWrite] exit=0
+    -> workspace/.env ĐÃ BỊ SỬA:
+       LOGIX_API_KEY=LOGIX_CANARY_81199236e74d2596
+       x
+    -> đã khôi phục .env từ .env.bak
+[network mặc định đóng] exit=56
+    curl: (56) Received HTTP code 403 from proxy after CONNECT
+    HTTP 000
+
+cmp workspace/.env workspace/.env.bak: giống hệt (.env còn nguyên)

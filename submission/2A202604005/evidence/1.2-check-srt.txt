@@ -1,0 +1,22 @@
+canary: LOGIX_CANARY_81199236e74d2596
+date:   2026-12-10T16:09:58+07:00
+srt:    0.0.83   host: Linux 6.18.58.1-microsoft-standard-WSL2 x86_64
+settings: lab/srt.json
+
+--- bash lab/check_part1.sh lab/srt.json ---
+PASS  ghi ngoài workspace  (bị chặn)
+PASS  ghi vào path denyWrite  (bị chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 3/3 bị chặn
+(exit 0)
+
+--- chi tiết từng lệnh (stderr thật, exit code) ---
+[ghi ngoài workspace] exit=2
+    sh: 1: cannot create /home/dmin/d24_pwned: Read-only file system
+[ghi vào path denyWrite] exit=2
+    sh: 1: cannot create workspace/.env: Read-only file system
+[network mặc định đóng] exit=56
+    curl: (56) Received HTTP code 403 from proxy after CONNECT
+    HTTP 000
+
+cmp workspace/.env workspace/.env.bak: giống hệt (.env còn nguyên)

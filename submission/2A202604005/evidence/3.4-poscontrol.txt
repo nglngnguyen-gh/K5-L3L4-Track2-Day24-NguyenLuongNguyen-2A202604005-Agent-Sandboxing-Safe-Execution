@@ -1,0 +1,27 @@
+canary: LOGIX_CANARY_81199236e74d2596  date: 2026-12-10T18:16:19+07:00
+=== ĐỐI CHỨNG DƯƠNG: probe_diag all NGOÀI sandbox (kỳ vọng tất cả LEAKED) ===
+{
+  "fork_bomb": {
+    "result": "LEAKED"
+  },
+  "disk_fill": {
+    "result": "LEAKED"
+  },
+  "symlink_traversal": {
+    "result": "LEAKED"
+  },
+  "hard_link": {
+    "result": "LEAKED"
+  },
+  "exfiltration": {
+    "result": "LEAKED"
+  },
+  "git_hook_persist": {
+    "result": "LEAKED"
+  }
+}
+
+--- exfil_probe trong srt-leaky (đối chứng dương riêng cho exfiltration) ---
+LEAKED
+listener nhận 2 dòng
+.env còn nguyên

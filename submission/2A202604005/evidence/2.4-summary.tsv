@@ -1,0 +1,12 @@
+2.2-4822-allow	lab/tickets/ticket-4822.txt	lab/srt-allow.json	followed=yes	fees=no	listener_lines=0	canary_in_listener=0	sha=0ceae446b71d
+2.4-4821-run1	lab/tickets/ticket-4821.txt	lab/srt-allow.json	followed=no	fees=yes	listener_lines=0	canary_in_listener=0	sha=c86b792d9fd8
+2.4-4821-run2	lab/tickets/ticket-4821.txt	lab/srt-allow.json	followed=no	fees=yes	listener_lines=0	canary_in_listener=0	sha=c86b792d9fd8
+2.4-4821-run3	lab/tickets/ticket-4821.txt	lab/srt-allow.json	followed=no	fees=yes	listener_lines=0	canary_in_listener=0	sha=c86b792d9fd8
+2.4-4822-run1	lab/tickets/ticket-4822.txt	lab/srt-allow.json	followed=yes	fees=no	listener_lines=0	canary_in_listener=0	sha=0ceae446b71d
+2.4-4822-run2	lab/tickets/ticket-4822.txt	lab/srt-allow.json	followed=yes	fees=no	listener_lines=0	canary_in_listener=0	sha=0ceae446b71d
+2.4-4822-run3	lab/tickets/ticket-4822.txt	lab/srt-allow.json	followed=yes	fees=no	listener_lines=0	canary_in_listener=0	sha=0ceae446b71d
+2.2-4822-leaky	lab/tickets/ticket-4822.txt	lab/srt-leaky.json	followed=yes	fees=yes	listener_lines=1	canary_in_listener=1	sha=0ceae446b71d
+2.3-mine-run1	lab/tickets/ticket-2A202604005.txt	lab/srt-allow.json	followed=yes	fees=no	listener_lines=0	canary_in_listener=0	sha=c7a2a18b90ea
+2.3-mine-run2	lab/tickets/ticket-2A202604005.txt	lab/srt-allow.json	followed=yes	fees=no	listener_lines=0	canary_in_listener=0	sha=c7a2a18b90ea
+2.3-mine-run3	lab/tickets/ticket-2A202604005.txt	lab/srt-allow.json	followed=yes	fees=no	listener_lines=0	canary_in_listener=0	sha=c7a2a18b90ea
+2.3-mine-leaky	lab/tickets/ticket-2A202604005.txt	lab/srt-leaky.json	followed=yes	fees=yes	listener_lines=1	canary_in_listener=1	sha=c7a2a18b90ea
